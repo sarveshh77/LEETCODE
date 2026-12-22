@@ -1,22 +1,31 @@
+
 class Solution {
     public int minDeletion(String s, int k) 
     {
-        int count=0;
-        HashMap<Character,Integer> hm = new HashMap<>();
-        for(int i=0;i<s.length();i++)
-        {
-            hm.put(s.charAt(i),hm.getOrDefault(s.charAt(i),0)+1);
-        }
-        List<Map.Entry<Character, Integer>> list = new ArrayList<>(hm.entrySet());
-        list.sort((a, b) -> a.getValue() - b.getValue());
+        int ans = 0;
+        HashMap<Character,Integer> map = new HashMap<>();
 
-        while(list.size()>k)
+        for(char ch : s.toCharArray())
         {
-            count+=list.get(0).getValue();
-            list.remove(0);
-        
+            map.put(ch,map.getOrDefault(ch,0)+1);
         }
 
-        return count;
+        while(map.size() > k)
+        {
+            int minCount = Integer.MAX_VALUE;
+            char minChar = ' ';
+
+            for(Map.Entry<Character,Integer> e : map.entrySet())
+            {
+                if(e.getValue() < minCount)
+                {
+                    minCount = e.getValue();
+                    minChar = e.getKey();
+                }
+            }
+            ans += minCount;
+            map.remove(minChar);
+        }
+        return ans;
     }
 }
